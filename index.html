@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Algorithms Visualizer — Professional</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="scripts.js"> </script>
+</head>
+<body>
+  <div class="app">
+    <header class="top">
+      <h1>Algorithms Visualizer</h1>
+      <div class="controls">
+        <label class="theme">
+          <input id="themeToggle" type="checkbox" />
+          <span>Dark</span>
+        </label>
+      </div>
+    </header>
+
+    <main class="layout">
+      <aside class="left">
+        <section class="panel">
+          <label>Array (comma separated)</label>
+          <textarea id="arrayInput" placeholder="e.g. 25,12,9,30,2"></textarea>
+
+          <div class="row">
+            <button id="applyBtn" class="btn primary">Apply</button>
+            <button id="randomBtn" class="btn ghost">Random</button>
+            <label>Size: <input id="size" type="number" min="5" max="80" value="20"></label>
+            <label>Speed: <input id="speed" type="range" min="10" max="1000" value="250"></label>
+          </div>
+
+          <div class="modes">
+            <label><input id="stepMode" type="checkbox"> Step-by-step mode</label>
+            <button id="stepNext" class="btn subtle" disabled>Next Step</button>
+            <button id="resetBtn" class="btn subtle">Reset</button>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h3>Sorting</h3>
+          <div class="grid">
+            <button class="algoBtn" data-algo="insertion">Insertion</button>
+            <button class="algoBtn" data-algo="bubble">Bubble</button>
+            <button class="algoBtn" data-algo="selection">Selection</button>
+            <button class="algoBtn" data-algo="merge">Merge</button>
+            <button class="algoBtn" data-algo="quick">Quick</button>
+          </div>
+
+          <h3>Searching</h3>
+          <div class="grid">
+            <button class="algoBtn" data-search="linear">Linear</button>
+            <button class="algoBtn" data-search="binary">Binary</button>
+            <input id="searchValue" placeholder="value" type="number">
+          </div>
+        </section>
+
+        <section class="panel">
+          <h3>Graph (BFS / DFS)</h3>
+          <div class="row">
+            <button id="genGraph" class="btn ghost">Generate Graph</button>
+            <button id="runBFS" class="btn">BFS</button>
+            <button id="runDFS" class="btn">DFS</button>
+          </div>
+          <div id="graphCanvas" class="graph"></div>
+        </section>
+      </aside>
+
+      <section class="right">
+        <section class="panel visual-panel">
+          <div id="bars" class="bars"></div>
+        </section>
+
+        <section class="panel info">
+          <div><strong>Status:</strong> <span id="status">Ready</span></div>
+          <div class="legend">
+            <span class="legend-item active">Active</span>
+            <span class="legend-item compare">Compare</span>
+            <span class="legend-item swap">Swap</span>
+            <span class="legend-item found">Found</span>
+          </div>
+          <p class="small">Click any algorithm to run it on the current array. Use Step-by-step mode to advance each internal operation.</p>
+        </section>
+      </section>
+    </main>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
